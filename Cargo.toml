@@ -1,0 +1,21 @@
+[package]
+name = "astracode-text"
+description = "Text to an Astracode code and back: Astraencode for the text, Astracode for the code, and a version in front."
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/gorilskij/astracode-text"
+
+[dependencies]
+# Both from their own repositories, at released tags. Each version of the payload (see
+# src/lib.rs) stands for one release of Astraencode.
+astracode = { git = "https://github.com/gorilskij/astracode", tag = "v0.5.0" }
+astraencode = { git = "https://github.com/gorilskij/astraencode", tag = "v0.1.0" }
+unicode-normalization = "0.1"
+# For the command only.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+resvg = { version = "0.50", default-features = false }
+
+[profile.dev]
+# The scanner is numeric code; unoptimised it is too slow even for tests.
+opt-level = 2
